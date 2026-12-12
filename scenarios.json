@@ -1,0 +1,38 @@
+{
+  "method": "EphemerisCapabilities",
+  "scenarios": {
+    "find-a-star": {
+      "question": "What identifier should I send when a user searches for Sirius?",
+      "read": "Read the matching stars to get the identifier used in future calculations.",
+      "show": [
+        "stars"
+      ],
+      "parameters": {
+        "starQuery": "Sirius",
+        "starLimit": 3
+      }
+    },
+    "house-system-picker": {
+      "question": "Which house systems can my app offer?",
+      "read": "Use the houseSystems list to populate the picker.",
+      "show": [
+        "houseSystems"
+      ],
+      "parameters": {
+        "starLimit": 1
+      }
+    },
+    "browse-stars": {
+      "question": "How can my app load the next page of its star list?",
+      "read": "Use the stars array for this page. Increase the offset by the page size for the next one.",
+      "show": [
+        "stars"
+      ],
+      "parameters": {
+        "starQuery": "",
+        "starOffset": 5,
+        "starLimit": 5
+      }
+    }
+  }
+}
