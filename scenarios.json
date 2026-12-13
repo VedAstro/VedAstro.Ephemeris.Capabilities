@@ -33,6 +33,27 @@
         "starOffset": 5,
         "starLimit": 5
       }
+    },
+    "find-regulus": {
+      "question": "Which catalog ID should I use for Regulus?",
+      "read": "Read the object field for a matching entry.",
+      "show": [
+        "stars"
+      ],
+      "parameters": {
+        "starQuery": "Regulus",
+        "starLimit": 3
+      }
+    },
+    "zodiac-settings": {
+      "question": "Which offsets can I offer in my chart settings?",
+      "read": "Use the ayanamsas list as the source for your settings menu.",
+      "show": [
+        "ayanamsas"
+      ],
+      "parameters": {
+        "starLimit": 1
+      }
     }
   }
 }
