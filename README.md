@@ -6,6 +6,16 @@ Search fixed stars and find supported objects, house systems, and ayanamsas befo
 
 **[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Fixed-Star-Catalog-Supported-Objects-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
 
+## Which star can my application request?
+
+A star may have a familiar proper name and a catalog designation. A search interface needs a way to map what a reader types to an identifier the calculation service accepts. This endpoint exposes the installed catalog and engine options for that lookup. [Swiss Ephemeris fixed-star names and lookup rules](https://www.astro.com/swisseph/swephprg.htm#fixed-stars-functions).
+
+### Building a star picker
+
+Search for a familiar star such as Sirius. Display the returned name and keep its object identifier as the value sent to the positions builder. Page longer result sets with the offset and limit. Recording the engine version alongside a saved lookup gives you a reference when comparing installations.
+
+For a production integration, see [API pricing and key purchase options](https://vedastro.org/Developer-API-Pricing.html).
+
 ## 🚀 Run an example
 
 Clone this repo, then run either set of commands from its root. The examples use the official SDKs and work on the public free tier. Pick any scenario name from the list below.
