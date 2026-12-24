@@ -1,10 +1,44 @@
 # 🔭 Fixed Star Catalog & API Options · VedAstro Ephemeris
 
-![The catalog identifiers for Sirius and Regulus next to the number of house systems](./docs/example.png)
-
 Search fixed stars and find supported objects, house systems, and ayanamsas before building your app.
 
-**[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Fixed-Star-Catalog-Supported-Objects-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
+[**Try the live API builder ↗**](https://vedastro.org/Swiss-Ephemeris-Fixed-Star-Catalog-Supported-Objects-Free-API-Builder.html) · [Explore the sky ↗](https://vedastro.org/Swiss-Ephemeris-Sky-Explorer.html) · [Run an SDK example](#-run-an-example)
+
+[![The catalog identifiers for Sirius and Regulus next to the number of house systems](./docs/example.png)](https://vedastro.org/Swiss-Ephemeris-Fixed-Star-Catalog-Supported-Objects-Free-API-Builder.html)
+
+## Worked example
+
+**What identifier should I send when a user searches for Sirius?**
+
+Open the live builder, paste this into **Request JSON**, and run the request. You can try it without an API key.
+
+```json
+{
+  "starQuery": "Sirius",
+  "starLimit": 3
+}
+```
+
+Sirius is listed as **alCMa**. Use **`star:Sirius`** as the object identifier in a positions request.
+
+<details>
+<summary>See the API response excerpt</summary>
+
+Values are rounded for readability.
+
+```json
+{
+  "stars": [
+    {
+      "name": "Sirius",
+      "designation": "alCMa",
+      "object": "star:Sirius"
+    }
+  ]
+}
+```
+
+</details>
 
 ## Which star can my application request?
 
@@ -13,8 +47,6 @@ A star may have a familiar proper name and a catalog designation. A search inter
 ### Building a star picker
 
 Search for a familiar star such as Sirius. Display the returned name and keep its object identifier as the value sent to the positions builder. Page longer result sets with the offset and limit. Recording the engine version alongside a saved lookup gives you a reference when comparing installations.
-
-For a production integration, see [API pricing and key purchase options](https://vedastro.org/Developer-API-Pricing.html).
 
 ## 🚀 Run an example
 
@@ -54,38 +86,6 @@ The same scenarios also run in [Java, Go, Dart, and PHP](#-more-sdks).
    Run `zodiac-settings`. Use the ayanamsas list as the source for your settings menu.
 
 Edit the inputs and output fields in [scenarios.json](./scenarios.json) to make a scenario your own. A trailing `Z` in a timestamp means UTC.
-
-## 📊 Read a result
-
-**What identifier should I send when a user searches for Sirius?**
-
-Read the matching stars to get the identifier used in future calculations. Here is a shortened result from the live API. Decimals are rounded for readability.
-
-```json
-{
-  "stars": [
-    {
-      "name": "Sirius",
-      "designation": "alCMa",
-      "object": "star:Sirius"
-    }
-  ]
-}
-```
-
-<details>
-<summary>See the inputs for this request</summary>
-
-The SDK calls `EphemerisCapabilities` with these inputs.
-
-```json
-{
-  "starQuery": "Sirius",
-  "starLimit": 3
-}
-```
-
-</details>
 
 ## 🧰 More SDKs
 
@@ -143,3 +143,5 @@ php run.php find-a-star
 If you hit the free-tier limit while trying several examples, wait a minute and run the next one.
 
 [Browse all Ephemeris repos from the Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS) · [MIT license](./LICENSE)
+
+Free API requests are rate limited. For projects that need unlimited calls, VedAstro offers an optional **$1/month plan**. [Developer API pricing](https://vedastro.org/Developer-API-Pricing.html)
